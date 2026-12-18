@@ -11,7 +11,7 @@ import java.util.List;
 
 @Mixin(CreativeModeInventoryScreen.class)
 public class CreativeModeInventoryScreenMixin {
-	@ModifyExpressionValue(method = "getTooltipFromContainerItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/CreativeModeTabs;tabs()Ljava/util/List;"))
+	@ModifyExpressionValue(method = "lambda$new$4", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/CreativeModeTabs;tabs()Ljava/util/List;"))
 	private List<CreativeModeTab> bat$getTooltipFromContainerItem(List<CreativeModeTab> original) {
 		return BATConfig.CONFIG.removeCreativeTabTooltip.getAsBoolean() ? List.of() : original;
 	}

@@ -15,6 +15,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.BucketItem;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.EventPriority;
@@ -146,7 +147,7 @@ public class BATClientEventHandler {
 				}
 
 				if (stack.getItem() instanceof BucketItem bucket) {
-					var fluid = bucket.content;
+					var fluid = bucket.getContent();
 
 					if (fluid != Fluids.EMPTY) {
 						tEvent.append(TooltipTagType.FLUID, fluid.builtInRegistryHolder());
@@ -154,7 +155,7 @@ public class BATClientEventHandler {
 				}
 
 				if (stack.getItem() instanceof SpawnEggItem) {
-					var entityType = SpawnEggItem.getType(stack);
+					var entityType = TypedEntityData.getType(stack);
 
 					if (entityType != null) {
 						tEvent.append(TooltipTagType.ENTITY_TYPE, entityType.builtInRegistryHolder());
